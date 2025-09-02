@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Itinerario Giappone Aprile 2025</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<style>
+  #map { height: 100vh; width: 100%; }
+</style>
+</head>
+<body>
+<h2 style="text-align:center;">Itinerario Giappone Aprile 2025</h2>
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+// Crea la mappa centrata sul Giappone
+var map = L.map('map').setView([35.68, 139.76], 6);
+
+// Aggiungi basemap OpenStreetMap
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+// Lista dei luoghi con coordinate (approssimative), colore e simboli
+var luoghi = [
+  {day:"7 apr", city:"Tokyo", loc:[35.6595,139.7005], activity:"Shibuya Crossing, Hachikō", color:"blue", symbol:"🏙️🌉🍣"},
+  {day:"8 apr", city:"Tokyo", loc:[35.7148,139.7967], activity:"Asakusa, Ueno, Yanaka", color:"blue", symbol:"🏯🌸🎨"},
+  {day:"9 apr", city:"Tokyo", loc:[35.6938,139.7034], activity:"Shinjuku, Harajuku, Shibuya", color:"blue", symbol:"🌆🛍️"},
+  {day:"10 apr", city:"Tokyo", loc:[35.6703,139.7633], activity:"Ginza, Minato, Setagaya", color:"blue", symbol:"🏙️🖼️"},
+  {day:"11 apr", city:"Tokyo", loc:[36.7495,139.5985], activity:"Gita a Nikko", color:"blue", symbol:"⛩️🏞️"},
+  {day:"12 apr", city:"Tokyo", loc:[35.3167,139.5500], activity:"Gita Kamakura/Enoshima", color:"blue", symbol:"🛕🌊"},
+  {day:"13 apr", city:"Kyoto", loc:[35.0394,135.7292], activity:"Kyoto, Kinkaku-ji, Arashiyama", color:"green", symbol:"🏯🎋🌉"},
+  {day:"14 apr", city:"Kyoto", loc:[34.9860,135.7588], activity:"Fushimi Inari, Kiyomizu, Gion", color:"green", symbol:"⛩️🏘️"},
+  {day:"15 apr", city:"Nara", loc:[34.6851,135.8048], activity:"Nara (Todai-ji, parco cervi)", color:"yellow", symbol:"🐂🛕"},
+  {day:"16 apr", city:"Osaka", loc:[34.6873,135.5262], activity:"Kyoto → Osaka, Castello, Dōtonbori", color:"orange", symbol:"🏯🍡🌃"},
+  {day:"17 apr", city:"Osaka", loc:[34.6654,135.4324], activity:"USJ o Shinsekai", color:"orange", symbol:"🎢🍢"},
+  {day:"18 apr", city:"Tokyo", loc:[35.6973,139.7745], activity:"Rientro Tokyo, Akihabara/Odaiba", color:"blue", symbol:"🎮🏙️"},
+  {day:"19 apr", city:"Tokyo", loc:[35.5494,139.7798], activity:"Partenza", color:"blue", symbol:"✈️"}
+];
+
+// Funzione per scegliere colore marker
+function getColor(c) {
+    switch(c) {
+        case "blue": return "blue";
+        case "green": return "green";
+        case "yellow": return "yellow";
+        case "orange": return "orange";
+        default: return "red";
+    }
+}
+
+// Aggiungi marker
+luoghi.forEach(function(l){
+    L.circleMarker(l.loc, {
+        radius: 8,
+        fillColor: getColor(l.color),
+        color: "#000",
+        weight: 1,
+        opacity: 1,
+        fillOpacity: 0.8
+    }).addTo(map)
+    .bindPopup("<b>"+l.day+" - "+l.city+"</b><br>"+l.activity+"<br>"+l.symbol);
+});
+
+// Opzione: aggiungere linee per collegare i giorni
+var latlngs = luoghi.map(l => l.loc);
+var polyline = L.polyline(latlngs, {color: 'purple', weight: 2, dashArray: '5,5'}).addTo(map);
+map.fitBounds(polyline.getBounds());
+
+</script>
+</body>
+</html>
